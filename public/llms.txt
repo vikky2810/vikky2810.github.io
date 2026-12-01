@@ -2,7 +2,7 @@
 
 > Full Stack Developer based in India. This is my personal portfolio and technical blog, covering full-stack web development, Python, and building applications on top of LLM APIs.
 
-I build full-stack web applications — React and Next.js on the frontend, Node.js/Express and Flask on the backend, with MySQL and MongoDB for storage. Several of my recent projects are AI-powered tools built on the Gemini API. I currently work as a Software Engineer Intern at RegiKart Private Limited, and have been freelancing since 2023.
+I build full-stack web applications — React and Next.js on the frontend, Node.js/Express and Flask on the backend, with MySQL and MongoDB for storage. Several of my recent projects are AI-powered tools built on the Gemini API. I was most recently a Software Engineer Intern at RegiKart Private Limited (Jun–Nov 2026), and have been freelancing since 2023.
 
 The site is a static site hosted on GitHub Pages. Every blog post is a standalone static HTML page with its full content in the HTML, no client-side rendering required.
 

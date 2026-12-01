@@ -29,10 +29,10 @@ const tool = (name: keyof typeof BIO_TOOLS) => <LinkPreview {...BIO_TOOLS[name]}
 // Newest first. Points come from the resume PDF in public/src/assets.
 const EXPERIENCE = [
   {
-    title: 'Software Engineer Intern', org: 'RegiKart Private Limited', start: 'Jun 2026', end: 'Present', location: 'Kolkata, India · Remote', current: true,
+    title: 'Software Engineer Intern', org: 'RegiKart Private Limited', start: 'Jun 2026', end: 'Nov 2026', location: 'Kolkata, India · Remote', current: false,
     points: [
-      'Build, test and debug features on the company’s web applications, working in Git with code reviews.',
-      'Ship fixes that make the apps faster and easier to use, and simplify the team’s internal workflows.',
+      'Built, tested and debugged features on the company’s web applications, working in Git with code reviews.',
+      'Shipped fixes that made the apps faster and easier to use, and simplified the team’s internal workflows.',
     ],
   },
   {
@@ -114,7 +114,6 @@ const PERSON = {
   sameAs: ['https://linkedin.com/in/vikram-kamble-888933264', 'https://github.com/vikky2810'],
   knowsAbout: ['React', 'Next.js', 'Node.js', 'JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS', 'MongoDB', 'MySQL', 'PostgreSQL',
     'Express.js', 'Flask', 'Git'],
-  worksFor: { '@type': 'Organization', name: 'RegiKart Private Limited' },
 };
 
 export default function HomePage() {
@@ -194,7 +193,7 @@ export default function HomePage() {
             {"I learn best by building. Most of what I know came from shipping something, watching it break, and working out why."}
           </p>
           <p className="about-text">
-            {"Right now I'm a software engineer intern at RegiKart, working on their web apps. Before that I wrote Python automation at Malleable Software, and I've built web apps for freelance clients since 2023."}
+            {"Most recently I was a software engineer intern at RegiKart, working on their web apps. Before that I wrote Python automation at Malleable Software, and I've built web apps for freelance clients since 2023."}
           </p>
         </section>
         <section id="experience">

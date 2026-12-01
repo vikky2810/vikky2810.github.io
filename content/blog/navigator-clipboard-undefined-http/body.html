@@ -1,4 +1,4 @@
-            <p>My <a href="../../">portfolio</a> has a small "copy email" button. Click it, the address goes to your clipboard, and a little card says it worked. On my laptop it worked every time. Then I opened the dev server on my phone to check the mobile layout, tapped the button, and got the error card instead.</p>
+            <p>My <a href="/">portfolio</a> has a small "copy email" button. Click it, the address goes to your clipboard, and a little card says it worked. On my laptop it worked every time. Then I opened the dev server on my phone to check the mobile layout, tapped the button, and got the error card instead.</p>
             <p>Same code and same browser engine, but a different result. The only thing that changed was the URL.</p>
             <h2>What Was Going On</h2>
             <p>On the laptop I was opening <code>http://localhost:3000</code>. On the phone I was opening the laptop's Wi-Fi address, something like <code>http://10.152.109.222:3000</code>. Both are plain HTTP. But browsers treat them differently.</p>
@@ -75,4 +75,4 @@ const nextConfig = { /* ... */ allowedDevOrigins: lanAddresses };</code></pre>
             <div class="info">
                 <p><code>navigator.clipboard</code> being <code>undefined</code> almost always means the page isn't a secure context. Check <code>window.isSecureContext</code> in the console to confirm. Then feature-detect, fall back to <code>execCommand('copy')</code> with a hidden textarea, and show a helpful error if both fail.</p>
             </div>
-            <p>More posts like this on the <a href="./">blog</a>.</p>
+            <p>More posts like this on the <a href="/blog/">blog</a>.</p>

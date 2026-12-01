@@ -6,8 +6,8 @@ import { useEffect } from 'react';
 export function CodeCopy() {
   useEffect(() => {
     const onClick = async (event: MouseEvent) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>('.code-block-wrapper > .copy-button');
-      const code = button?.parentElement?.querySelector<HTMLElement>('pre code');
+      const button = (event.target as Element).closest<HTMLButtonElement>('.code-block-wrapper .copy-button');
+      const code = button?.closest('.code-block-wrapper')?.querySelector<HTMLElement>('pre code');
       if (!button || !code) return;
       try {
         await navigator.clipboard.writeText(code.innerText);

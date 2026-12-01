@@ -173,7 +173,7 @@ Label with icon (0.95rem/600, white) left, value right. Hover indents the row 0.
 Tech names in the bio are white with a translucent teal underline. Hovering floats a 248px card with a 240×150 site screenshot above the word. Hidden on touch screens.
 
 ### Code blocks (posts)
-`--bg-secondary` fill, 1px border, `--radius-lg`, 1.5rem padding, monospace 0.9rem at 1.65 line-height. A small "Copy" button sits top right and turns green (`#22c55e`) after copying.
+`--bg-secondary` fill, 1px border, `--radius-lg`, 1.5rem padding, monospace 0.9rem at 1.65 line-height. A header strip holds the language on the left and a small dark "Copy" button on the right; it stays dark after copying and only its label changes to "Copied!".
 
 ### Copy notification
 `.toast`, rendered into `body` by `components/email-actions.tsx` so no transformed ancestor traps its fixed position. A centred card 1rem below the sticky nav, up to 22rem wide: `--bg-secondary` fill, `rgba(255,255,255,0.1)` hairline, `--radius-md` corners, `--shadow-xl`. A solid 1.15rem teal disc with a black check (red with a cross for a failure) sits on the title line, then a 0.9rem/600 white title and a 0.82rem `--text-secondary` sentence that wraps. Screen readers get the same text through a status region; the pill itself is `aria-hidden`.

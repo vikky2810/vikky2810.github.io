@@ -2,13 +2,16 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { preload } from 'react-dom';
 import { CodeCopy } from '@/components/code-copy';
+import { LinkPreviewProvider, LinkPreviewTargets } from '@/components/link-preview';
 import { ReadingIsland } from '@/components/reading-island';
 import { SiteFooter } from '@/components/site-footer';
+import { withLinkPreviews } from '@/lib/link-previews';
 import { formatDisplayDate, getPost, getPosts, type Post } from '@/lib/posts';
 import { JsonLd, SITE_URL, pageMetadata } from '@/lib/seo';
 import '@/styles/style.css';
 import 'prismjs/themes/prism-tomorrow.css';
 import '@/styles/post.css';
+import '@/styles/blog-list.css';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -74,6 +77,7 @@ function structuredData(post: Post) {
 
 export default async function PostPage(props: Params) {
   const post = await loadPost(props);
+  const body = withLinkPreviews(post.bodyHtml, post.slug);
   preload('/src/fonts/inter-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return (
     <>
@@ -85,11 +89,13 @@ export default async function PostPage(props: Params) {
           <span className="crumb-current" aria-current="page">{post.breadcrumbLabel}</span>
         </nav>
         <header className="blog-header">
-          <div className="blog-category">{post.category}</div>
           <h1>{post.title}</h1>
-          <div className="blog-meta">
-            <span><time dateTime={post.publishedDate}>{formatDisplayDate(post.publishedDate)}</time></span>{' '}
-            <span className="meta-sep">·</span> <span>{`${post.readTimeMinutes} min read`}</span>
+          <div className="blog-byline">
+            <div className="blog-category">{post.category}</div>
+            <div className="blog-meta">
+              <span><time dateTime={post.publishedDate}>{formatDisplayDate(post.publishedDate)}</time></span>{' '}
+              <span className="meta-sep">·</span> <span>{`${post.readTimeMinutes} min read`}</span>
+            </div>
           </div>
           {!post.noCoverImage && (
             <img
@@ -101,17 +107,24 @@ export default async function PostPage(props: Params) {
             />
           )}
         </header>
-        <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
+        <LinkPreviewProvider previews={body.previews}>
+          <div className="blog-content" dangerouslySetInnerHTML={{ __html: body.html }} />
+          <LinkPreviewTargets selector=".blog-content" />
+        </LinkPreviewProvider>
         <section className="post-related">
           <h2>Keep reading</h2>
-          <div className="related-grid">
-            {post.related.map(card => (
-              <a key={card.href} className="related-card" href={card.href}>
-                <span className="related-card-label">{card.label}</span>
-                <h3 className="related-card-title">{card.title}</h3>
-                <p className="related-card-desc">{card.desc}</p>
-              </a>
-            ))}
+          {/* Same rows as the blog list: title left, label right, hairlines between */}
+          <div className="blog-list">
+            <ol className="blog-index">
+              {post.related.map(card => (
+                <li key={card.href}>
+                  <a className="blog-entry" href={card.href} title={card.desc}>
+                    <h3 className="blog-entry-title">{card.title}</h3>
+                    <span className="blog-entry-meta">{card.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
         <aside className="post-author">

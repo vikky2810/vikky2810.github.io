@@ -59,7 +59,8 @@ const insidePre = (code: Element) => {
 
 /**
  * Does at build time what Prism.highlightAll() and the old blog/post.js did in the browser:
- * highlight each language-tagged <code>, tag its <pre>, and wrap the <pre> with a Copy button.
+ * highlight each language-tagged <code>, tag its <pre>, and wrap the <pre> under a header
+ * strip holding its language and a Copy button, with line numbers down the left.
  */
 export function renderCodeBlocks(bodyHtml: string): string {
   const fragment = parseFragment(bodyHtml);
@@ -86,12 +87,21 @@ export function renderCodeBlocks(bodyHtml: string): string {
 
   for (const code of codes.filter(insidePre)) {
     const pre = code.parentNode as Element;
-    const wrapper = parseFragment('<div class="code-block-wrapper"><button class="copy-button" type="button">Copy</button></div>')
-      .childNodes[0] as Element;
+    // Numbers sit beside <code>, not in it, so Copy and screen readers get only the code
+    const lineCount = textContent(code).replace(/\n$/, '').split('\n').length;
+    const numbers = Array.from({ length: lineCount }, (_, i) => `<span>${i + 1}</span>`).join('');
+    const gutter = parseFragment(`<span class="line-numbers" aria-hidden="true">${numbers}</span>`).childNodes[0] as Element;
+    pre.childNodes.unshift(gutter);
+    gutter.parentNode = pre;
+    const label = Prism.util.encode(languageOf(code) ?? '') as string;
+    const wrapper = parseFragment(
+      `<div class="code-block-wrapper"><div class="code-head"><span class="code-lang">${label}</span>` +
+      '<button class="copy-button" type="button">Copy</button></div></div>',
+    ).childNodes[0] as Element;
     const parent = pre.parentNode as ParentNode;
     parent.childNodes[parent.childNodes.indexOf(pre)] = wrapper;
     wrapper.parentNode = parent;
-    wrapper.childNodes.unshift(pre);
+    wrapper.childNodes.push(pre);
     pre.parentNode = wrapper;
   }
   return serialize(fragment);

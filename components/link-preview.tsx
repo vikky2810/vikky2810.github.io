@@ -120,3 +120,24 @@ export function LinkPreview({ href, preview, children }: { href: string; preview
     </a>
   );
 }
+
+/** Gives plain <a data-preview> links inside `selector`, such as a post body, the same card. */
+export function LinkPreviewTargets({ selector }: { selector: string }) {
+  const api = useContext(PreviewContext);
+  const apiRef = useRef(api);
+  apiRef.current = api; // the provider makes a new api each render; listeners read the latest
+  useEffect(() => {
+    const ac = new AbortController();
+    const on = { signal: ac.signal };
+    document.querySelectorAll<HTMLAnchorElement>(`${selector} a[data-preview]`).forEach(link => {
+      const preview = link.dataset.preview!;
+      link.addEventListener('mouseenter', e => apiRef.current?.show(link, preview, e.clientX), on);
+      link.addEventListener('mousemove', e => apiRef.current?.move(link, e.clientX), on);
+      link.addEventListener('mouseleave', () => apiRef.current?.hide(), on);
+      link.addEventListener('focus', () => apiRef.current?.show(link, preview), on);
+      link.addEventListener('blur', () => apiRef.current?.hide(), on);
+    });
+    return () => ac.abort();
+  }, [selector]);
+  return null;
+}

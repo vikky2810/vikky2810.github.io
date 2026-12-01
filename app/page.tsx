@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import { EmailActions } from '@/components/email-actions';
+import { ExpToggle } from '@/components/exp-toggle';
 import { HomeEffects } from '@/components/home-effects';
 import { LinkPreview, LinkPreviewProvider } from '@/components/link-preview';
 import { MobileNav } from '@/components/mobile-nav';
@@ -199,7 +200,7 @@ export default function HomePage() {
         <section id="experience">
           <h2 className="section-heading">Experience</h2>
           <ol className="exp-list">
-            {EXPERIENCE.map(role => (
+            {EXPERIENCE.map((role, i) => (
               <li key={role.title} className={role.current ? 'exp-row is-current' : 'exp-row'}>
                 <p className="exp-period">
                   <span className="exp-start">{role.start}</span>
@@ -210,14 +211,19 @@ export default function HomePage() {
                   <h3 className="exp-title">
                     {role.title}
                     {role.current && <span className="exp-badge">Current</span>}
+                    <ExpToggle controls={`exp-more-${i}`} label={role.title} />
                   </h3>
                   <p className="exp-org">
                     {'orgUrl' in role ? <a href={role.orgUrl} target="_blank" rel="noopener">{role.org}</a> : role.org}
                   </p>
                   <p className="exp-loc">{role.location}</p>
-                  <ul className="exp-points">
-                    {role.points.map(point => <li key={point}>{point}</li>)}
-                  </ul>
+                  <div className="exp-more" id={`exp-more-${i}`}>
+                    <div>
+                      <ul className="exp-points">
+                        {role.points.map(point => <li key={point}>{point}</li>)}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </li>
             ))}

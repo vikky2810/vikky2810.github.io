@@ -20,6 +20,7 @@ Current posts:
 | Local Large File Upload Tracker | `content/blog/local-large-file-upload-tracker/` | https://vikky2810.github.io/blog/local-large-file-upload-tracker/ |
 | Don't Use Boolean Values in Your Database | `content/blog/dont-use-boolean-in-database/` | https://vikky2810.github.io/blog/dont-use-boolean-in-database/ |
 | navigator.clipboard Is Undefined Over HTTP | `content/blog/navigator-clipboard-undefined-http/` | https://vikky2810.github.io/blog/navigator-clipboard-undefined-http/ |
+| Why My Invite Links Said 0.0.0.0 | `content/blog/invite-links-0000-docker/` | https://vikky2810.github.io/blog/invite-links-0000-docker/ |
 
 ## ➕ Adding a New Blog Post
 

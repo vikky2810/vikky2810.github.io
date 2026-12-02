@@ -1,0 +1,35 @@
+{
+    "slug": "invite-links-0000-docker",
+    "title": "Why My Invite Links Said http://0.0.0.0:3000",
+    "seoTitle": "Invite Links Show 0.0.0.0 in Docker? Use APP_URL Instead",
+    "description": "Inside Docker, my app built links from the incoming request, so every invite link and sign-in redirect pointed to 0.0.0.0. Here is the fix.",
+    "category": "Docker",
+    "publishedDate": "2026-12-03",
+    "modifiedDate": "2026-12-03",
+    "breadcrumbLabel": "Invite Links Said 0.0.0.0",
+    "readTimeMinutes": 4,
+    "includeReadingSchema": true,
+    "image": {
+        "ogFile": "invite-links-0000-og.png",
+        "pageFile": "invite-links-0000-cover.webp",
+        "width": 1200,
+        "height": 630,
+        "ogAlt": "Sketch of an invite email whose link points to http://0.0.0.0:3000",
+        "pageAlt": "Sketch of an invite email with a Join now button and the link http://0.0.0.0:3000/invite/abc123 circled in red, marked goes nowhere."
+    },
+    "authorBio": "Full-stack developer working with React, Next.js, Flask and Node.js. I write about the bugs I hit while shipping and what actually fixed them.",
+    "related": [
+        {
+            "href": "/blog/navigator-clipboard-undefined-http/",
+            "label": "Related post",
+            "title": "navigator.clipboard Is Undefined Over HTTP",
+            "desc": "Another bug that only showed up once the address in the browser changed."
+        },
+        {
+            "href": "/#projects",
+            "label": "Projects",
+            "title": "The projects I build and ship",
+            "desc": "Source code and live demos for the web apps I've built with Next.js, React and Flask."
+        }
+    ]
+}

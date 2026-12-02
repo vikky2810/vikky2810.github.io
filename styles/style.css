@@ -2187,9 +2187,10 @@ img {
   
 
   /* Prevent horizontal scroll */
+  /* clip, not hidden: hidden turns body into a scroll box and the sticky nav scrolls away */
   html,
 body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100vw !important;
     width: 100% !important;
     position: relative;

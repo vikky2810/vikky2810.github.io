@@ -3,8 +3,8 @@
 import { useState } from 'react';
 
 /** Chevron that opens a role's details. The CSS reads its aria-expanded to show them. */
-export function ExpToggle({ controls, label }: { controls: string; label: string }) {
-  const [open, setOpen] = useState(false);
+export function ExpToggle({ controls, label, defaultOpen = false }: { controls: string; label: string; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
     <button
       type="button"

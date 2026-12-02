@@ -1,0 +1,43 @@
+            <p>A lot of web apps send links to people. You invite a teammate, and they get an email with a button like "Join the team". That button is a full web address, for example <code>https://myapp.com/invite/abc123</code>. The app has to write that address itself, because the email is read outside the app, in someone's inbox.</p>
+            <p>Apps also send you to full addresses after you sign in. You log in, and the app redirects you back to the page you were on.</p>
+            <p>My app did both of these. Running normally on my laptop, the links were fine. Then I put the app inside Docker (a tool that packs an app and everything it needs into one box, called a container, so it runs the same anywhere). From then on, every invite link and every redirect after sign-in pointed to this:</p>
+            <pre class="code-block"><code>http://0.0.0.0:3000</code></pre>
+            <p>That address goes nowhere useful. Nobody who gets the email can open it.</p>
+            <h2>What 0.0.0.0 Means</h2>
+            <p><code>0.0.0.0</code> is not a place you can visit. When a server "listens on 0.0.0.0", it means "accept visitors on every network address this machine has". Inside a Docker container you have to do this, or nothing outside the container can reach the app.</p>
+            <p>So <code>0.0.0.0</code> is an address the server listens on. It is never an address a browser should be sent to.</p>
+            <h2>Where the Bad Link Came From</h2>
+            <p>The app built full links from the request it was handling. In code it looked like this:</p>
+            <pre class="code-block"><code class="language-js">const inviteLink = new URL('/invite/abc123', request.url).toString();</code></pre>
+            <p><code>request.url</code> sounds like "the address the person typed", but it isn't always. Inside the container, the app filled it in from where it was listening, which was <code>0.0.0.0:3000</code>. Docker had already changed the outside address into the inside one before the app saw anything.</p>
+            <img src="/src/assets/invite-links-0000-sketch.webp" alt="Sketch: the browser asks for localhost:3005, Docker forwards it to the app listening on 0.0.0.0:3000, and the invite email ends up with a 0.0.0.0:3000 link nobody can open" class="blog-image" loading="lazy" width="1100" height="395">
+            <p><em>The address you open and the address the app thinks it lives at are not the same.</em></p>
+            <p>The same thing happened to the redirect after sign-in, because it was built the same way.</p>
+            <h2>Seeing It for Real</h2>
+            <p>To show it here, I rebuilt the bug in a tiny Next.js app in Docker. The container runs on port 3000 inside, and I opened it on port 3005 from outside, and asked it for an invite link in Brave:</p>
+            <img src="/src/assets/invite-links-0000-browser.webp" alt="Brave on localhost:3005 showing an invite link that points to http://0.0.0.0:3000" class="blog-image" loading="lazy" width="1366" height="228">
+            <p><em>The address bar says <code>localhost:3005</code>, and the app answered with a link to <code>0.0.0.0:3000</code>. Both the address and the port are wrong.</em></p>
+            <div class="info">
+                <p>In this Next.js demo, the address in <code>request.url</code> comes from the <code>HOSTNAME</code> setting the server listens on. The official Docker setup sets it to <code>0.0.0.0</code>, so every link built from the request gets it too.</p>
+            </div>
+            <h2>The Fix: One Setting, Used Everywhere</h2>
+            <p>I added one setting, <code>APP_URL</code>, which is the public address of the app, like <code>https://myapp.com</code>. Every full link now starts from it and nothing else:</p>
+            <pre class="code-block"><code class="language-js">const inviteLink = new URL('/invite/abc123', process.env.APP_URL).toString();</code></pre>
+            <p>I removed every place that built a link from the request. Invite emails, the redirect after sign-in, and any other link that leaves the app all use <code>APP_URL</code> now.</p>
+            <h2>Don't Start Without It</h2>
+            <p>A missing <code>APP_URL</code> would bring the bug back in a quieter way, with links like <code>undefined/invite/...</code>. So the app now checks for it when it starts, and stops if it is missing:</p>
+            <pre class="code-block"><code class="language-js">if (!process.env.APP_URL) {
+  console.error('APP_URL is not set. Set it to the public address of the app, like https://myapp.com');
+  process.exit(1);
+}</code></pre>
+            <p>Here are both cases in the same demo. With <code>APP_URL</code> set, the link is right. Without it, the app stops right after starting and prints why:</p>
+            <img src="/src/assets/invite-links-0000-terminal.webp" alt="Terminal: the fixed app returns an invite link on the public address, then the same app without APP_URL exits with code 1 and an error message" class="blog-image" loading="lazy" width="894" height="341">
+            <p><em>First command: the fixed app, now giving the right link. Second command: the same app with no <code>APP_URL</code>. It stops with exit code 1 (an error) before it can send anything.</em></p>
+            <div class="warning">
+                <p>I would rather the app refuse to start with a clear message than start fine and quietly send out broken emails that nobody notices until a user complains.</p>
+            </div>
+            <h2>Takeaway</h2>
+            <div class="success">
+                <p>If your links say <code>0.0.0.0</code>, your app is building them from where it listens, not from the address people use. Put the public address in one setting, build every outside link from it, and make the app refuse to start without it.</p>
+            </div>
+            <p>Another bug that only showed up once the address changed: <a href="../navigator-clipboard-undefined-http/">navigator.clipboard is undefined over HTTP</a>. More posts like this on the <a href="../">blog</a>.</p>

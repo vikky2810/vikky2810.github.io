@@ -206,7 +206,7 @@ export default function HomePage() {
                   <h3 className="exp-title">
                     {role.title}
                     {role.current && <span className="exp-badge">Current</span>}
-                    <ExpToggle controls={`exp-more-${i}`} label={role.title} />
+                    <ExpToggle controls={`exp-more-${i}`} label={role.title} defaultOpen={i === 0} />
                   </h3>
                   <p className="exp-org">
                     {'orgUrl' in role ? <a href={role.orgUrl} target="_blank" rel="noopener">{role.org}</a> : role.org}

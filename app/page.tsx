@@ -37,7 +37,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    title: 'Python Development Intern', org: 'Malleable Software Private Limited', orgUrl: 'https://malleablesoft.in/', start: 'Jun 2024', end: 'Dec 2024', location: 'Kolhapur, Maharashtra', current: false,
+    title: 'Python Development Intern', org: 'Malleable Software Private Limited', start: 'Jun 2024', end: 'Dec 2024', location: 'Kolhapur, Maharashtra', current: false,
     points: [
       'Wrote and deployed Python automation scripts that cut manual steps out of repetitive internal workflows.',
       'Built reusable utility modules (file I/O, data structures) under senior developers’ code review.',
@@ -204,7 +204,7 @@ export default function HomePage() {
                     <ExpToggle controls={`exp-more-${i}`} label={role.title} defaultOpen={i === 0} />
                   </h3>
                   <p className="exp-org">
-                    {'orgUrl' in role ? <a href={role.orgUrl} target="_blank" rel="noopener">{role.org}</a> : role.org}
+                    {role.org}
                   </p>
                   <p className="exp-loc">{role.location}</p>
                   <div className="exp-more" id={`exp-more-${i}`}>

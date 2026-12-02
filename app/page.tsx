@@ -57,24 +57,22 @@ const SKILLS: { title: string; items: [string, string, string][] }[] = [
   {
     title: 'Frontend',
     items: [
-      ['HTML', 'html5', '#E34F26'], ['CSS', 'css', '#1572B6'], ['JavaScript', 'js', '#F7DF1E'],
-      ['TypeScript', 'ts', '#3178C6'], ['React', 'react', '#61DAFB'], ['Next.js', 'next', '#FFFFFF'],
-      ['Angular', 'angular', '#DD0031'],
+      ['JavaScript', 'js', '#F7DF1E'], ['TypeScript', 'ts', '#3178C6'],
+      ['React', 'react', '#61DAFB'], ['Next.js', 'next', '#FFFFFF'],
     ],
   },
   {
     title: 'Backend',
     items: [
-      ['Node.js', 'node', '#5FA04E'], ['Express.js', 'express', '#E8EAED'], ['Python', 'python', '#4B8BBE'],
-      ['Flask', 'flask', '#3BABC3'], ['MySQL', 'db', '#5A9BD5'],
+      ['Node.js', 'node', '#5FA04E'], ['Python', 'python', '#4B8BBE'],
       ['PostgreSQL', 'db', '#4169E1'], ['MongoDB', 'mongodb', '#47A248'],
     ],
   },
   {
     title: 'Tools & platforms',
     items: [
-      ['Git', 'git', '#F03C2E'], ['GitHub', 'github', '#E8EAED'], ['VS Code', 'vscode', '#22A6F1'],
-      ['Linux', 'linux', '#FCC624'], ['Vercel', 'vercel', '#FFFFFF'], ['Gemini API', 'gemini', '#A78BFA'],
+      ['Git', 'git', '#F03C2E'], ['Linux', 'linux', '#FCC624'],
+      ['Vercel', 'vercel', '#FFFFFF'], ['Gemini API', 'gemini', '#A78BFA'],
     ],
   },
 ];
@@ -187,9 +185,6 @@ export default function HomePage() {
           <h2 className="section-heading">About</h2>
           <p className="about-text">
             {"I learn best by building. Most of what I know came from shipping something, watching it break, and working out why."}
-          </p>
-          <p className="about-text">
-            {"Most recently I was a software engineer intern at RegiKart, working on their web apps. Before that I wrote Python automation at Malleable Software, and I've built web apps for freelance clients since 2023."}
           </p>
         </section>
         <section id="experience">

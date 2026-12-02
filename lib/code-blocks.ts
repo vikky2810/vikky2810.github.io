@@ -57,10 +57,31 @@ const insidePre = (code: Element) => {
   return false;
 };
 
+// A tap on the link opens the file itself, where a phone can pinch-zoom a small screenshot
+function linkImages(node: ParentNode, inLink = false) {
+  for (const child of [...node.childNodes]) {
+    if (!isElement(child)) continue;
+    const src = getAttr(child, 'src');
+    if (child.tagName === 'img' && src && !inLink) {
+      const alt = getAttr(child, 'alt');
+      const link = parseFragment('<a class="blog-image-link"></a>').childNodes[0] as Element;
+      setAttr(link, 'href', src);
+      setAttr(link, 'aria-label', alt ? `Open full-size image: ${alt}` : 'Open full-size image');
+      node.childNodes[node.childNodes.indexOf(child)] = link;
+      link.parentNode = node;
+      link.childNodes.push(child);
+      child.parentNode = link;
+    } else {
+      linkImages(child, inLink || child.tagName === 'a');
+    }
+  }
+}
+
 /**
  * Does at build time what Prism.highlightAll() and the old blog/post.js did in the browser:
  * highlight each language-tagged <code>, tag its <pre>, and wrap the <pre> under a header
  * strip holding its language and a Copy button, with line numbers down the left.
+ * It also links each body image to its full-size file.
  */
 export function renderCodeBlocks(bodyHtml: string): string {
   const fragment = parseFragment(bodyHtml);
@@ -104,5 +125,6 @@ export function renderCodeBlocks(bodyHtml: string): string {
     wrapper.childNodes.push(pre);
     pre.parentNode = wrapper;
   }
+  linkImages(fragment);
   return serialize(fragment);
 }

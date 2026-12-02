@@ -110,9 +110,17 @@
     font-variant-ligatures: none;
 }
 
-/* Inline code reads in the body font, like the rest of the sentence */
+/* Inline code reads in the body font, like the rest of the sentence, but sits in a faint box */
 .blog-content :not(pre) > code {
     font-family: inherit;
+    font-size: 0.92em;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    overflow-wrap: anywhere;
 }
 
 .copy-button {
@@ -363,13 +371,25 @@
 }
 
 .blog-image {
+    /* Fills the column so the width/height attributes reserve its space before a lazy load */
     width: 100%;
-    max-width: 600px;
     height: auto;
     border-radius: var(--radius-lg);
     margin: 2rem auto;
     display: block;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.blog-content a.blog-image-link {
+    display: block;
+    text-decoration: none;
+    cursor: zoom-in;
+}
+
+.blog-content a.blog-image-link:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+    border-radius: var(--radius-lg);
 }
 
 .table-scroll {
@@ -408,7 +428,6 @@
     }
 
     .blog-image {
-        max-width: 100%;
         margin: 1rem auto;
     }
 }

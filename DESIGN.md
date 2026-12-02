@@ -175,6 +175,9 @@ Tech names in the bio are white with a translucent teal underline. Hovering floa
 ### Code blocks (posts)
 `--bg-secondary` fill, 1px border, `--radius-lg`, 1.5rem padding, monospace 0.9rem at 1.65 line-height. A header strip holds the language on the left and a small dark "Copy" button on the right; it stays dark after copying and only its label changes to "Copied!".
 
+### Inline code and images (posts)
+Inline `code` stays in the body font, 0.92em, white on a `--bg-tertiary` box with a 4px radius; the box repeats on each line when it wraps. Body images fill the 736px column. Each is wrapped at build time (`lib/code-blocks.ts`) in a `.blog-image-link` to the full-size file, with a zoom-in cursor, no underline and a teal focus outline, so a phone can open and pinch-zoom it. The cover image in the post header stays unlinked.
+
 ### Copy notification
 `.toast`, rendered into `body` by `components/email-actions.tsx` so no transformed ancestor traps its fixed position. A centred card 1rem below the sticky nav, up to 22rem wide: `--bg-secondary` fill, `rgba(255,255,255,0.1)` hairline, `--radius-md` corners, `--shadow-xl`. A solid 1.15rem teal disc with a black check (red with a cross for a failure) sits on the title line, then a 0.9rem/600 white title and a 0.82rem `--text-secondary` sentence that wraps. Screen readers get the same text through a status region; the pill itself is `aria-hidden`.
 

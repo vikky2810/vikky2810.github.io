@@ -79,7 +79,7 @@ Body line-height is 1.6; long-form copy (About, contact lead, posts) uses 1.7.
 
 | Role | Size | Weight | Extra |
 |---|---|---|---|
-| Profile name | 2rem (1.6rem ≤768px) | 800 | `letter-spacing: -0.02em`, line-height 1.15, silver shimmer |
+| Profile name | 2.5rem (1.9rem ≤768px, 1.7rem ≤600px) | 800 | `letter-spacing: -0.02em`, line-height 1.15, silver shimmer |
 | Post title (h1) | 2.25rem (1.75rem ≤600px) | — | `letter-spacing: -0.02em`, line-height 1.2 |
 | Section heading `.section-heading` | 1.5rem | 700 | `letter-spacing: -0.01em`, 1.5rem below |
 | Row title (role, project) | 1.05rem | 700 | |
@@ -109,7 +109,7 @@ Use `font-variant-numeric: tabular-nums` on anything with numbers in a column (d
 | ≥1000px | Follow note hangs in the left gutter beside the social icons |
 | ≤840px | Drafting frame and nav hatching hidden |
 | ≤768px | Tighter padding, smaller avatar (72px) and name, blog rows stack |
-| ≤600px | Timeline dates move above the role; skills grid goes to 2 columns with the label on top; post titles shrink; blog read time hidden |
+| ≤600px | Timeline dates move above the role; skills grid goes to 2 columns with the label on top; post titles shrink; blog read time hidden; nav drops About and Skills and grows to 0.95rem |
 
 ## Shape and depth
 

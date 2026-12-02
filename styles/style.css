@@ -451,7 +451,7 @@ section {
 }
 
 .profile-name {
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -789,6 +789,21 @@ section {
   background: var(--primary-color);
   border-color: var(--primary-color);
   color: var(--bg-primary);
+  transform: none;
+}
+
+.profile-socials .projects-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-hover);
+  text-underline-offset: 4px;
+}
+
+.profile-socials .projects-link:hover {
+  color: var(--primary-color);
+  text-decoration-color: currentColor;
   transform: none;
 }
 
@@ -2839,7 +2854,7 @@ footer {
   }
 
   .profile-name {
-    font-size: 1.6rem;
+    font-size: 1.9rem;
   }
 
   .profile-subtitle {
@@ -2908,6 +2923,22 @@ footer {
   display: flex !important;
 }
 
+/* Phones: six links do not fit at a readable size, so About and Skills
+   (both reachable by scrolling one screen) leave the row */
+@media screen and (max-width: 600px) {
+  .nav-links li:has(a[href="#about"]),
+  .nav-links li:has(a[href="#skills"]) {
+    display: none;
+  }
+
+  #desktop-nav .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+}
+
 @media screen and (max-width: 768px) {
   #desktop-nav {
     height: auto;
@@ -2963,7 +2994,7 @@ footer {
   }
 
   .profile-name {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     margin-bottom: 0.35rem;
   }
 

@@ -44,6 +44,8 @@ exclude = [
   # XML namespace identifiers in feed.xml / sitemap.xml, not real links.
   '^https?://www\.w3\.org/',
   '^https?://purl\.org/',
+  # Example address quoted in post titles; it never resolves to a page.
+  '^https?://0\.0\.0\.0(:\d+)?(/|$)',
   '^https?://www\.sitemaps\.org/',
   '^mailto:',
 ]

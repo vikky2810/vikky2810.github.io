@@ -1,8 +1,8 @@
 {
     "slug": "dont-use-boolean-in-database",
     "title": "Don't Use Boolean Values in Your Database",
-    "seoTitle": "Boolean vs Status Column in SQL: Why isPaid Breaks",
-    "description": "isPaid works until a payment is pending, refunded or half paid. Why one status column with a CHECK constraint beats a pile of boolean flags.",
+    "seoTitle": "Boolean or Status Column in SQL? Why isPaid Breaks",
+    "description": "Should you store isPaid as a boolean? Not once a payment can be pending, refunded or half paid. Use one status column with a CHECK constraint instead.",
     "category": "Backend",
     "publishedDate": "2026-10-19",
     "modifiedDate": "2026-10-19",

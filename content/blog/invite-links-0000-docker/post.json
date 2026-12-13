@@ -1,8 +1,8 @@
 {
     "slug": "invite-links-0000-docker",
     "title": "Why My Invite Links Said http://0.0.0.0:3000",
-    "seoTitle": "Invite Links Show 0.0.0.0 in Docker? Use APP_URL Instead",
-    "description": "Inside Docker, my app built links from the incoming request, so every invite link and sign-in redirect pointed to 0.0.0.0. Here is the fix.",
+    "seoTitle": "Links Point to http://0.0.0.0:3000 in Docker? Here's Why",
+    "description": "Invite links or redirects in Docker go to http://0.0.0.0:3000 because request.url uses the server's listen address. The fix: build every link from APP_URL.",
     "category": "Docker",
     "publishedDate": "2026-12-03",
     "modifiedDate": "2026-12-03",

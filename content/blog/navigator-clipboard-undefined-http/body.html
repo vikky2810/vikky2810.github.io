@@ -1,11 +1,29 @@
+            <div class="info">
+                <p><strong>Quick answer:</strong> <code>navigator.clipboard</code> is <code>undefined</code> because the page is on plain HTTP. Browsers only provide it on HTTPS and on <code>localhost</code>. That is also why you see <code>Cannot read properties of undefined (reading 'writeText')</code>. Serve the page over HTTPS, or use the <a href="#fix">copy function below</a>, which works on HTTP too.</p>
+            </div>
+            <p>To check that this is your problem, run <code>window.isSecureContext</code> in the browser console. If it prints <code>false</code>, it is.</p>
+            <h2>How I Ran Into It</h2>
             <p>My <a href="/">portfolio</a> has a small "copy email" button. Click it, the address goes to your clipboard, and a little card says it worked. On my laptop it worked every time. Then I opened the dev server on my phone to check the mobile layout, tapped the button, and got the error card instead.</p>
             <p>Same code and same browser engine, but a different result. The only thing that changed was the URL.</p>
             <h2>What Was Going On</h2>
             <p>On the laptop I was opening <code>http://localhost:3000</code>. On the phone I was opening the laptop's Wi-Fi address, something like <code>http://10.152.109.222:3000</code>. Both are plain HTTP. But browsers treat them differently.</p>
             <p>The async Clipboard API (<code>navigator.clipboard</code>) is only exposed in a <strong>secure context</strong>. A page is a secure context when it is served over HTTPS, or when it comes from <code>localhost</code> or <code>127.0.0.1</code>, which browsers trust because the traffic never leaves your machine. A LAN IP over HTTP is neither, so the browser doesn't just block the call. The whole <code>navigator.clipboard</code> object is missing.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Address</th><th>navigator.clipboard</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>https://example.com</code></td><td>Works</td></tr>
+                        <tr><td><code>http://localhost:3000</code></td><td>Works</td></tr>
+                        <tr><td><code>http://127.0.0.1:3000</code></td><td>Works</td></tr>
+                        <tr><td><code>http://192.168.1.20:3000</code></td><td>undefined</td></tr>
+                        <tr><td><code>http://example.com</code></td><td>undefined</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Why It Says "Cannot read properties of undefined (reading 'writeText')"</h2>
             <p>My original code assumed it was always there:</p>
             <pre class="code-block"><code class="language-js">navigator.clipboard.writeText(email).then(() =&gt; 'copied', () =&gt; 'failed');</code></pre>
-            <p>On the phone this throws <code>TypeError: Cannot read properties of undefined (reading 'writeText')</code> before the promise even exists, so the failure handler never runs.</p>
+            <p>On the phone, <code>navigator.clipboard</code> is <code>undefined</code>, so asking it for <code>writeText</code> throws <code>TypeError: Cannot read properties of undefined (reading 'writeText')</code>. That happens before the promise even exists, so the failure handler never runs.</p>
             <h2>Same Page, Two Origins</h2>
             <p>I wrote one tiny HTML page that only prints what the browser reports, and opened it in Brave twice. First through <code>localhost</code>:</p>
             <img src="/src/assets/clipboard-http-localhost.webp" alt="Brave on localhost showing isSecureContext true and typeof navigator.clipboard object" class="blog-image" loading="lazy" width="1366" height="728">
@@ -16,7 +34,8 @@
             <p>And this is what my old code ran into. I typed the original call into Brave's DevTools console on that page:</p>
             <img src="/src/assets/clipboard-http-devtools.webp" alt="Brave DevTools console: Uncaught TypeError: Cannot read properties of undefined (reading 'writeText')" class="blog-image" loading="lazy" width="1366" height="728">
             <p><em>The exact TypeError, thrown before any promise exists.</em></p>
-            <h2>The Fix: Feature-Detect, Then Fall Back</h2>
+            <h2 id="fix">The Fix: Feature-Detect, Then Fall Back</h2>
+            <p>If it is a live site, move it to HTTPS first. That fixes the cause. When you can't, like on a dev server or an office tool, check for the API and fall back.</p>
             <p>The modern API is still the right first choice. When it's missing, the old <code>document.execCommand('copy')</code> still works in every major browser. It's marked deprecated, but nobody has removed it, and it doesn't need a secure context. It copies whatever text is selected, so the trick is to create a hidden textarea, select its contents, copy, and remove it.</p>
             <pre class="code-block"><code class="language-js">// navigator.clipboard only exists on HTTPS and localhost; a phone on the dev
 // server's LAN address gets plain HTTP, so fall back to the legacy copy command
@@ -57,10 +76,16 @@ function writeClipboard(text) {
             <ul>
                 <li>Testing on a real phone over Wi-Fi, like I was.</li>
                 <li>Internal tools and dashboards served on an office IP.</li>
-                <li>Sites inside an <code>&lt;iframe&gt;</code> without the <code>clipboard-write</code> permission, where the call is blocked.</li>
                 <li>Kiosk and intranet setups with no certificate.</li>
             </ul>
             <p>In every case the fix is the same: check before you call, and have a fallback.</p>
+            <h2>Still Broken on HTTPS?</h2>
+            <p>Then it is probably one of these:</p>
+            <ul>
+                <li><strong>The error is in your terminal, not the browser.</strong> The code is running on the server, for example while Next.js renders the page. Newer Node.js versions have a <code>navigator</code> object but no clipboard on it, so you get the same error. Only call it inside a click handler.</li>
+                <li><strong>Your HTTPS page sits in an <code>&lt;iframe&gt;</code> on an HTTP page.</strong> The outer page has to be secure too.</li>
+                <li><strong>You get <code>NotAllowedError</code> instead.</strong> That is a different problem. The clipboard exists, but the browser refused the copy. Copy straight from a click, and if you are inside an <code>&lt;iframe&gt;</code> from another site, add <code>allow="clipboard-write"</code> to it.</li>
+            </ul>
             <h2>One Related Next.js Detail</h2>
             <p>To even load the dev server from my phone, Next.js 16 needs to allow the LAN origin, or dev assets and hot reload get blocked. I read the machine's IPv4 addresses at startup instead of hard-coding one, because my Wi-Fi IP changes:</p>
             <pre class="code-block"><code class="language-js">import { networkInterfaces } from 'node:os';

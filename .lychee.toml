@@ -36,6 +36,8 @@ include_fragments = "none"
 exclude = [
   # LinkedIn blocks automated clients (HTTP 999).
   '^https?://([a-z]+\.)?linkedin\.com',
+  # Mozilla's forum blocks automated clients (HTTP 403).
+  '^https?://connect\.mozilla\.org/',
   # Preconnect-only font hosts: bare origins return 404 by design.
   '^https?://fonts\.googleapis\.com/?$',
   '^https?://fonts\.gstatic\.com/?$',

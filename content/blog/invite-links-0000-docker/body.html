@@ -1,3 +1,6 @@
+            <div class="info">
+                <p><strong>Just trying to open <code>http://0.0.0.0:3000</code> in your browser?</strong> That's a different problem: open <code>http://localhost:3000</code> instead. <a href="/blog/0000-3000-not-opening/">Here's why 0.0.0.0:3000 won't open</a>. This post is about an app that sends <em>other people</em> links to 0.0.0.0.</p>
+            </div>
             <p>A lot of web apps send links to people. You invite a teammate, and they get an email with a button like "Join the team". That button is a full web address, for example <code>https://myapp.com/invite/abc123</code>. The app has to write that address itself, because the email is read outside the app, in someone's inbox.</p>
             <p>Apps also send you to full addresses after you sign in. You log in, and the app redirects you back to the page you were on.</p>
             <p>My app did both of these. Running normally on my laptop, the links were fine. Then I put the app inside Docker (a tool that packs an app and everything it needs into one box, called a container, so it runs the same anywhere). From then on, every invite link and every redirect after sign-in pointed to this:</p>

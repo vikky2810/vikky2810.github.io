@@ -1,0 +1,35 @@
+{
+    "slug": "0000-3000-not-opening",
+    "title": "Why http://0.0.0.0:3000 Won't Open in Your Browser",
+    "seoTitle": "http://0.0.0.0:3000 Not Opening? Use localhost:3000 Instead",
+    "description": "http://0.0.0.0:3000 is where your server listens, not an address to visit. Open http://localhost:3000 instead. What to check if that fails too, and in Docker.",
+    "category": "Web Basics",
+    "publishedDate": "2026-12-20",
+    "modifiedDate": "2026-12-20",
+    "breadcrumbLabel": "0.0.0.0:3000 Won't Open",
+    "readTimeMinutes": 4,
+    "includeReadingSchema": true,
+    "image": {
+        "ogFile": "0000-3000-not-opening-og.png",
+        "pageFile": "0000-3000-not-opening-cover.webp",
+        "width": 1200,
+        "height": 630,
+        "ogAlt": "Sketch of two browser windows: http://0.0.0.0:3000 fails, http://localhost:3000 opens the app",
+        "pageAlt": "Sketch of two browser windows. The one on http://0.0.0.0:3000 says the site can't be reached. The one on http://localhost:3000 shows the app."
+    },
+    "authorBio": "Full-stack developer working with React, Next.js, Flask and Node.js. I write about the bugs I hit while shipping and what actually fixed them.",
+    "related": [
+        {
+            "href": "/blog/invite-links-0000-docker/",
+            "label": "Related post",
+            "title": "Why My Invite Links Said http://0.0.0.0:3000",
+            "desc": "The same address, but this time my own app was emailing it to people."
+        },
+        {
+            "href": "/#projects",
+            "label": "Projects",
+            "title": "The projects I build and ship",
+            "desc": "Source code and live demos for the web apps I've built with Next.js, React and Flask."
+        }
+    ]
+}

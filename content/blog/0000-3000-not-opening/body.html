@@ -1,0 +1,58 @@
+            <div class="info">
+                <p><strong>Quick answer:</strong> open <code>http://localhost:3000</code> instead. If your terminal shows a different number after the colon, use that number. <code>0.0.0.0</code> tells the server where to listen. It is not an address to visit. In Docker, use the first port from <code>-p</code> instead: with <code>-p 3005:3000</code>, open <code>http://localhost:3005</code>.</p>
+            </div>
+            <p>You start your app and the terminal prints something like this:</p>
+            <pre class="code-block"><code>Server running at http://0.0.0.0:3000</code></pre>
+            <p>It looks like a link, so you click it. On Windows, Chrome says "This site can't be reached" with <code>ERR_ADDRESS_INVALID</code>. Your friend on a Mac clicks the same link and it works. Your app is probably fine. The address is the problem.</p>
+            <h2>What 0.0.0.0 Means</h2>
+            <p>Your computer has more than one address. Here are the two you will use most:</p>
+            <ul>
+                <li><code>localhost</code> (also written <code>127.0.0.1</code>) means "this same computer".</li>
+                <li>Something like <code>192.168.1.20</code> is your computer's address on your Wi-Fi. Your phone can use this one.</li>
+            </ul>
+            <p>When a server starts, it has to pick which of these to answer on. <code>0.0.0.0</code> means "all of them".</p>
+            <p>Think of a shop with a front door and a back door. "All doors are open" is useful to know, but you can't walk through "all doors". You pick one. <code>localhost</code> is one door. <code>0.0.0.0</code> is the sign that says they are all open.</p>
+            <h2>Why It Works on Some Computers</h2>
+            <p>Linux and macOS are forgiving. When you visit <code>0.0.0.0</code>, they quietly take you to your own computer. Windows doesn't, so the browser gives up.</p>
+            <p>I tested it on my Linux laptop with two tiny servers. One listens on <code>0.0.0.0</code> and the other only on <code>127.0.0.1</code>:</p>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>I opened</th><th>Server on 0.0.0.0</th><th>Server on 127.0.0.1</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>localhost</code></td><td>Works</td><td>Works</td></tr>
+                        <tr><td><code>127.0.0.1</code></td><td>Works</td><td>Works</td></tr>
+                        <tr><td><code>0.0.0.0</code></td><td>Works (Linux)</td><td>Works (Linux)</td></tr>
+                        <tr><td>My Wi-Fi address</td><td>Works</td><td>Refused</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The last row is the real difference. Listening on <code>0.0.0.0</code> is what lets other devices in.</p>
+            <p>Even if <code>0.0.0.0</code> opens for you, don't get used to it. Browsers are getting stricter about this address for security reasons. <a href="https://connect.mozilla.org/t5/discussions/firefox-blocks-0-0-0-0-ip-addresses-tell-us-what-this-means-to/m-p/84788">Firefox has been testing a block on it</a>. <code>localhost</code> works everywhere.</p>
+            <h2>localhost:3000 Doesn't Open Either?</h2>
+            <p>Now the address is right, so look at the app. The error in the browser tells you where to start:</p>
+            <ul>
+                <li><strong><code>ERR_CONNECTION_REFUSED</code></strong>: nothing is running on that port (the number after the colon). Check that the terminal is still open and the app didn't crash. Then check the number. If 3000 was busy, your app may have started on 3001.</li>
+                <li><strong>The wrong app opens</strong>: another project is already using that port. Stop it, or start yours on a different one.</li>
+                <li><strong><code>ERR_CONNECTION_RESET</code> or <code>ERR_EMPTY_RESPONSE</code> with Docker</strong>: read the next part.</li>
+            </ul>
+            <h2>If You Use Docker</h2>
+            <p>Docker runs your app in a box called a container, which has its own <code>localhost</code>. Two things have to be right.</p>
+            <p><strong>1. Open the port.</strong> Use <code>-p</code> when you start the container:</p>
+            <pre class="code-block"><code>docker run -p 3005:3000 my-app</code></pre>
+            <p>The first number is the one you open in the browser, and the second is the one inside the container. So here you visit <code>http://localhost:3005</code>, even if the app's log says <code>0.0.0.0:3000</code>.</p>
+            <p><strong>2. Listen on 0.0.0.0 inside the container.</strong> This is the one place you really need it. I ran the same small server twice in Docker and only changed the listening address:</p>
+            <pre class="code-block"><code>listens on 127.0.0.1  -&gt;  Connection reset by peer
+listens on 0.0.0.0    -&gt;  ok</code></pre>
+            <p>With <code>127.0.0.1</code>, the app only answers calls from inside its own container. Your browser is outside, so it gets cut off.</p>
+            <h2>Opening It on Your Phone</h2>
+            <p>On your phone, <code>localhost</code> means the phone, not your laptop. Connect both to the same Wi-Fi, find your laptop's address (<code>ipconfig</code> on Windows, <code>hostname -I</code> on Linux, <code>ipconfig getifaddr en0</code> on most Macs), and open that with the port:</p>
+            <pre class="code-block"><code>http://192.168.1.20:3000</code></pre>
+            <p>This only works if the server listens on <code>0.0.0.0</code>. If it still doesn't load, your laptop's firewall may be blocking it. And some browser features switch off on this kind of address. That is how <a href="../navigator-clipboard-undefined-http/">my copy button broke on my phone</a>.</p>
+            <div class="warning">
+                <p>Listening on <code>0.0.0.0</code> means other people on the same Wi-Fi may be able to open your app too. At home that is usually fine. In a cafe, use <code>127.0.0.1</code>.</p>
+            </div>
+            <h2>Takeaway</h2>
+            <div class="success">
+                <p>When the terminal says <code>0.0.0.0</code>, read it as "I'm listening everywhere" and type <code>localhost</code> with the same port. On your phone, use your laptop's Wi-Fi address.</p>
+            </div>
+            <p>The same address once ended up in emails my app sent out: <a href="../invite-links-0000-docker/">why my invite links said http://0.0.0.0:3000</a>. More posts like this on the <a href="../">blog</a>.</p>

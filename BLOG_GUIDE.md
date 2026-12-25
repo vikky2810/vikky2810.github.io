@@ -21,6 +21,7 @@ Current posts:
 | Don't Use Boolean Values in Your Database | `content/blog/dont-use-boolean-in-database/` | https://vikky2810.github.io/blog/dont-use-boolean-in-database/ |
 | navigator.clipboard Is Undefined Over HTTP | `content/blog/navigator-clipboard-undefined-http/` | https://vikky2810.github.io/blog/navigator-clipboard-undefined-http/ |
 | Why My Invite Links Said 0.0.0.0 | `content/blog/invite-links-0000-docker/` | https://vikky2810.github.io/blog/invite-links-0000-docker/ |
+| Why 0.0.0.0:3000 Won't Open | `content/blog/0000-3000-not-opening/` | https://vikky2810.github.io/blog/0000-3000-not-opening/ |
 
 ## ➕ Adding a New Blog Post
 

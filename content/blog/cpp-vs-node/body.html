@@ -1,3 +1,7 @@
+            <div class="info">
+                <p><strong>Quick answer:</strong> it depends on the C++ library. On the same laptop and the same route, Node.js handled about 12,000 requests a second. Crow (C++) handled only 5,470, so it was slower than Node. uWebSockets (C++) handled 57,439, about 4.5 times faster than Node. <a href="#the-scoreboard">See the full scoreboard</a>.</p>
+            </div>
+            <h2>How It Started</h2>
             <p>Today I decided to make an HTTP route in C++. You can ask — why C++? My answer is: my free will. I just felt like it. I like to mess around, and that's the whole reason.</p>
             <p>So I did a little search and found a way: a library called <a href="https://crowcpp.org/master/">Crow</a>. It looks like Python's Flask, but for C++. A simple GET route that takes a custom name in the URL and returns <code>hello &lt;name&gt;!</code></p>
             <h2>Attempt One: Crow</h2>
@@ -74,7 +78,7 @@ int main() {
             <p>Compared to Node, see this — both bars from the same machine, same test, back to back:</p>
             <img src="/src/assets/cpp-vs-node-final.png" alt="Side by side terminal showing uWebSockets 57k vs Node 12k requests per second" class="blog-image" loading="lazy" width="734" height="452">
             <p><em>Final showdown: uWebSockets ≈ 57.4k req/sec vs Node ≈ 12.9k req/sec on re-run. C++ is ~4.5x faster — when you pick the right library.</em></p>
-            <h2>The Scoreboard</h2>
+            <h2 id="the-scoreboard">The Scoreboard</h2>
             <div class="table-scroll">
                 <table>
                     <thead>

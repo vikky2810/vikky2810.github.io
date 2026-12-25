@@ -1,11 +1,11 @@
 {
     "slug": "cpp-vs-node",
     "title": "I Tried to Beat Node.js with C++. It Didn't Go as Expected.",
-    "seoTitle": "C++ vs Node.js Speed: HTTP Benchmark (Crow, uWebSockets)",
+    "seoTitle": "C++ vs Node.js: Which Is Faster? (HTTP Benchmark)",
     "description": "Is C++ faster than Node.js for a web server? Same route, same laptop, wrk: Crow 5.4k req/s, Node 12k, uWebSockets 57k. Code included, and why Crow lost.",
     "category": "Backend",
     "publishedDate": "2026-09-15",
-    "modifiedDate": "2026-09-15",
+    "modifiedDate": "2026-12-25",
     "breadcrumbLabel": "C++ vs Node.js",
     "readTimeMinutes": 5,
     "includeReadingSchema": true,

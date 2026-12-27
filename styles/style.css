@@ -1252,99 +1252,110 @@ section {
 }
 
 /* PROJECTS */
+/* Hairlines between columns only, no outer box. The first column sits flush with the heading. */
 .projects-list {
-  display: flex;
-  flex-direction: column;
-  margin-top: 1.5rem;
+  --rule: var(--dash, rgba(255, 255, 255, 0.14));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.8rem;
+  margin: 1.5rem 0 2rem;
 }
 
+/* Equal columns, so the hairline is drawn in the middle of the gap
+   rather than as a border that would shrink one column */
 .project-row {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border-color);
+  gap: 0.3rem;
+  min-width: 0;
 }
 
-.project-row:last-child {
-  border-bottom: none;
+.project-row:nth-child(even)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.9rem;
+  width: 1px;
+  background: var(--rule);
 }
 
-.project-row-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
+.project-window {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.project-window-url {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 300ms ease;
+}
+
+.project-window:hover .project-window-url {
+  color: var(--text-primary);
 }
 
 .project-row-title {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .project-row-desc {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  width: 100%;
-}
-
-.project-row-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  width: 100%;
-  margin-top: 0.55rem;
-}
-
-.project-tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  padding: 0.15rem 0.65rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
 }
 
 .project-row-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  flex-shrink: 0;
-  margin-left: auto;
+  gap: 0.9rem;
+  margin-top: auto;
 }
 
 .project-row-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
   padding: 0.35rem 0;
   color: var(--text-secondary);
-  font-size: 0.85rem;
-  transition: var(--transition-fast);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: color 300ms ease;
 }
 
-.project-row-shot {
-  display: block;
-  border-radius: var(--radius-md);
-}
-
-.project-row-links a:hover {
+.project-row-links a.project-live {
   color: var(--primary-color);
 }
 
-.project-code,
-.project-live {
-  font-weight: 500;
+.project-row-links a:hover {
+  color: var(--text-primary);
 }
 
 .project-private {
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+@media screen and (max-width: 600px) {
+  .projects-list {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .project-row + .project-row {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .project-row:nth-child(even)::before {
+    display: none;
+  }
 }
 
 /* CONTACT */
@@ -2906,10 +2917,6 @@ footer {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
-
-  .project-row {
-    align-items: flex-start;
-  }
 }
 
 /* ============================================
@@ -3069,32 +3076,10 @@ footer {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
   background: var(--bg-tertiary);
-  margin-bottom: 0.25rem;
+  border: 1px solid var(--border-color);
   display: block;
 }
-
-/* Screenshots rest in greyscale so three different app palettes read as one
-   set, and take their colour on hover, like the skills logos */
-.project-row-thumb {
-  filter: grayscale(1) brightness(0.9);
-  transition: filter 0.35s ease;
-}
-
-.project-row:hover .project-row-thumb,
-.project-row:focus-within .project-row-thumb {
-  filter: none;
-}
-
-/* No hover on touch screens: keep the colour */
-@media (hover: none) {
-  .project-row-thumb {
-    filter: none;
-  }
-}
-
 
 /* LINK PREVIEW: hovering a tech name in the bio floats a screenshot of its site above it */
 .link-preview {

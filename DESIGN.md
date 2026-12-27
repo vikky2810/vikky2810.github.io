@@ -155,8 +155,8 @@ Three-column grid: dates (right-aligned, start in white 0.9rem/600, end muted), 
 ### Skills sheet (`.skills-sheet`)
 A ruled spec sheet. Each group is a row: label and count on the left (10rem, right border), a grid of cells on the right (`auto-fill, minmax(8.25rem, 1fr)`). Cells are 3rem tall with a monochrome logo and name. On hover the logo takes its brand colour, a 2px brand bar draws in along the top, and the background tints 7% toward the brand. Empty space at the end of a row shows the hatch pattern. On touch screens logos show their brand colour at rest.
 
-### Project row (`.project-row`)
-Title (1.05rem/700) with Code and Live links on the right, optional 16:10 screenshot thumbnail (1px border, `--radius-md`), description, then tag pills (0.72rem/600, 1px border). Rows split by `--border-color` rules, the last row has none.
+### Project sheet (`.projects-list`)
+`--dash` hairlines between columns only (no rule above or below, no outer box), square corners. Two equal columns (2rem row gap, 1.8rem column gap with the hairline in its middle; one column at ≤600px with rules between). The first column is flush with the section heading and the last with the column edge. Each project: the app's address (0.75rem muted, white when the address or screenshot is hovered), the full-colour 16:10 screenshot with a 1px `--border-color` edge, the title (0.95rem/700), a one-line muted description, then Live ↗ (teal) and GitHub. The address and both links fade to white on hover over 300ms each way. The sheet ends 2rem above the section divider. Projects live in the `PROJECTS` array in `app/page.tsx`; each `id` is the anchor blog posts link to.
 
 ### Blog list (`.blog-list`, shared by homepage and `/blog/`)
 One line per post: title left, read time and date right, `--rule` hairlines between. Dates sit in a fixed 3.25rem column so they line up. On hover the title turns amber and the read time fades in. Focus shows a 1px amber outline at 4px offset. On `/blog/` the posts are grouped under a muted year label. "All posts" is an underlined text link that turns amber.

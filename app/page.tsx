@@ -15,6 +15,34 @@ import '@/styles/frame.css';
 
 const EMAIL = 'kamblevikram2810@gmail.com';
 
+// id is the #anchor that blog posts link to; keep it stable
+const PROJECTS = [
+  {
+    id: 'ai-explains-repo',
+    name: 'AI Explains Repo',
+    url: 'https://ai-explains-repo.vercel.app/',
+    repo: 'https://github.com/vikky2810/ai-explains-repo',
+    img: 'src/assets/projects/ai-explains-repo.webp?v=a556ecf7',
+    desc: 'Paste a GitHub link, get a plain-English report on structure, quality and risks.',
+  },
+  {
+    id: 'online-python-code-editor',
+    name: 'Online Python Code Editor',
+    url: 'https://viks-online-code-editor.vercel.app/',
+    repo: 'https://github.com/vikky2810/OnlineCodeEditor',
+    img: 'src/assets/projects/online-python-code-editor.webp?v=df6fe76b',
+    desc: 'Write and run Python in the browser. Output streams back line by line.',
+  },
+  {
+    id: 'varch-dsl-to-diagrams',
+    name: 'VArch',
+    url: 'https://dsl-to-diagrams.vercel.app/',
+    repo: null,
+    img: 'src/assets/projects/varch-dsl-to-diagrams.webp?v=0d6fe241',
+    desc: 'Type a few lines of a text DSL, get an auto-laid-out architecture diagram.',
+  },
+];
+
 const BIO_TOOLS = {
   'Next.js': { href: 'https://nextjs.org', preview: '/src/assets/previews/nextjs.webp' },
   React: { href: 'https://react.dev', preview: '/src/assets/previews/react.webp' },
@@ -310,108 +338,22 @@ export default function HomePage() {
             Things I built end to end and shipped. Each one is live, so you can try it.
           </p>
           <div className="projects-list" id="projects-container">
-            <div className="project-row" id="ai-explains-repo">
-              <a href="https://ai-explains-repo.vercel.app/" target="_blank" rel="noopener" className="project-row-shot" tabIndex={-1} aria-hidden="true">
-                <img src="src/assets/projects/ai-explains-repo.webp?v=a556ecf7" alt="Screenshot of AI Explains Repo home page" className="project-row-thumb" width="640" height="400" loading="lazy" decoding="async" />
-              </a>
-              <div className="project-row-top">
-                <h3 className="project-row-title">AI Explains Repo</h3>
+            {PROJECTS.map((p) => (
+              <div className="project-row" id={p.id} key={p.id}>
+                <a href={p.url} target="_blank" rel="noopener" className="project-window" tabIndex={-1} aria-hidden="true">
+                  <span className="project-window-url">{new URL(p.url).host}</span>
+                  <img src={p.img} alt="" className="project-row-thumb" width="640" height="400" loading="lazy" decoding="async" />
+                </a>
+                <h3 className="project-row-title">{p.name}</h3>
+                <p className="project-row-desc">{p.desc}</p>
                 <div className="project-row-links">
-                  <a href="https://github.com/vikky2810/ai-explains-repo" target="_blank" rel="noopener" className="project-code" aria-label="GitHub repository for AI Explains Repo">
-                    {" GitHub "}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.75.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5.99.1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.21.69.83.57A12 12 0 0 0 12 .3z"></path>
-                    </svg>
-                  </a>
-                  {' '}
-                  <a href="https://ai-explains-repo.vercel.app/" target="_blank" rel="noopener" className="project-live" aria-label="Live demo of AI Explains Repo">
-                    {" Live "}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
+                  <a href={p.url} target="_blank" rel="noopener" className="project-live" aria-label={`Live demo of ${p.name}`}>Live ↗</a>
+                  {p.repo
+                    ? <a href={p.repo} target="_blank" rel="noopener" className="project-code" aria-label={`GitHub repository for ${p.name}`}>GitHub</a>
+                    : <span className="project-private">Source private</span>}
                 </div>
               </div>
-              <p className="project-row-desc">
-                Paste a GitHub repo link and get a plain-English report on it: how the code is organised, how good it is, and where the security and performance risks are. It runs on Next.js and the Gemini API, and signed-in users can go back to their past reports.
-              </p>
-              <div className="project-row-tags">
-                <span className="project-tag">Next.js</span>
-                {' '}
-                <span className="project-tag">Gemini API</span>
-              </div>
-            </div>
-            <div className="project-row" id="online-python-code-editor">
-              <a href="https://viks-online-code-editor.vercel.app/" target="_blank" rel="noopener" className="project-row-shot" tabIndex={-1} aria-hidden="true">
-                <img src="src/assets/projects/online-python-code-editor.webp?v=df6fe76b" alt="Screenshot of Online Python Code Editor home page" className="project-row-thumb" width="640" height="400" loading="lazy" decoding="async" />
-              </a>
-              <div className="project-row-top">
-                <h3 className="project-row-title">Online Python Code Editor</h3>
-                <div className="project-row-links">
-                  <a href="https://github.com/vikky2810/OnlineCodeEditor" target="_blank" rel="noopener" className="project-code" aria-label="GitHub repository for Online Python Code Editor">
-                    {" GitHub "}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.75.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5.99.1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.21.69.83.57A12 12 0 0 0 12 .3z"></path>
-                    </svg>
-                  </a>
-                  {' '}
-                  <a href="https://viks-online-code-editor.vercel.app/" target="_blank" rel="noopener" className="project-live" aria-label="Live demo of Online Python Code Editor">
-                    {" Live "}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <p className="project-row-desc">
-                Write Python in your browser and run it, no setup needed. A Flask server runs the code and sends the output back line by line as it prints. It has syntax highlighting, readable error messages, and a dark theme that works on phones.
-              </p>
-              <div className="project-row-tags">
-                <span className="project-tag">Python</span>
-                {' '}
-                <span className="project-tag">Flask</span>
-                {' '}
-                <span className="project-tag">CodeMirror</span>
-              </div>
-            </div>
-            <div className="project-row" id="varch-dsl-to-diagrams">
-              <a href="https://dsl-to-diagrams.vercel.app/" target="_blank" rel="noopener" className="project-row-shot" tabIndex={-1} aria-hidden="true">
-                <img src="src/assets/projects/varch-dsl-to-diagrams.webp?v=0d6fe241" alt="Screenshot of the VArch home page with a live DSL editor rendering an architecture diagram" className="project-row-thumb" width="640" height="400" loading="lazy" decoding="async" />
-              </a>
-              <div className="project-row-top">
-                <h3 className="project-row-title">VArch: DSL to Architecture Diagrams</h3>
-                <div className="project-row-links">
-                  <span className="project-private">Source private</span>
-                  {' '}
-                  <a href="https://dsl-to-diagrams.vercel.app/" target="_blank" rel="noopener" className="project-live" aria-label="Live demo of VArch">
-                    {" Live "}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <p className="project-row-desc">
-                {"A small text DSL for software architecture diagrams. Write lines like "}
-                <code>db userDB</code>
-                {" or "}
-                <code>api -&gt; db1 "Read/Write"</code>
-                {" and the browser renders a clean, auto-laid-out diagram with dagre. No boxes to drag, and diagrams can be exported."}
-              </p>
-              <div className="project-row-tags">
-                <span className="project-tag">React</span>
-                {' '}
-                <span className="project-tag">TypeScript</span>
-                {' '}
-                <span className="project-tag">Dagre</span>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
         <section id="blogs">
